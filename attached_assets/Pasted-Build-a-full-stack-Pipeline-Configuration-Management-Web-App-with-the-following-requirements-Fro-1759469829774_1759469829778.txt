@@ -1,0 +1,113 @@
+Build a full-stack Pipeline Configuration Management Web App with the following requirements:
+
+Frontend (HTML, CSS, JS)
+
+Layout:
+
+Header → app title (“Pipeline Config Manager”).
+
+Sidebar → navigation (list of available pipelines).
+
+Main content → editor + preview area.
+
+Footer → app info.
+
+Features:
+
+A file explorer or list of pipeline YAMLs (from backend).
+
+A YAML editor (textarea or embedded code editor like CodeMirror/Monaco).
+
+Tabs or sections to separate:
+
+Globals (env, log configs).
+
+Pipeline (platform, orchestration, engine, etc.).
+
+Mappings (sources, targets, transformations).
+
+Buttons:
+
+Save → send updated YAML to backend.
+
+Validate → backend parses YAML & returns errors.
+
+Generate → backend writes YAML to pipeline folder.
+
+Run → trigger pipeline execution (mock or real).
+
+Interactivity (JS):
+
+Fetch pipeline list from backend (/pipelines).
+
+Load YAML into editor (/pipeline/<name>).
+
+Submit changes (PUT /pipeline/<name>).
+
+Trigger validation (POST /validate).
+
+Update UI dynamically without page reload.
+
+Styling:
+
+Clean dev-tool style UI (similar to VSCode).
+
+Use CSS Grid/Flexbox.
+
+Collapsible sidebar for pipeline navigation.
+
+Backend (Python)
+
+Use Flask or FastAPI.
+
+Endpoints:
+
+GET /pipelines → List available pipeline YAMLs.
+
+GET /pipeline/<name> → Return YAML content.
+
+PUT /pipeline/<name> → Save updated YAML.
+
+POST /validate → Validate YAML structure (check required keys: globals, pipeline, mappings).
+
+POST /run/<name> → Trigger pipeline execution (mock with a log response).
+
+Functionality:
+
+Read/write YAML files from a pipeline directory.
+
+Use pyyaml for parsing YAML.
+
+Validation rules:
+
+Must include globals, pipeline, mappings.
+
+Each mapping must have from and to configs.
+
+Transformations must specify columns.
+
+(Optional) Integration with orchestration tool (Airflow CLI or API) to actually run pipelines.
+
+Example Workflow
+
+User opens app → sees a list of pipelines (pipeline_csv_to_csv.yaml).
+
+Clicks it → YAML loads in editor.
+
+User edits transformations (e.g., add lower, change path).
+
+Clicks Validate → backend parses YAML and returns “Valid” or error messages.
+
+Clicks Save → YAML file updated on disk.
+
+Clicks Run → backend mocks pipeline execution and shows logs.
+
+Additional Features
+
+YAML syntax highlighting (use Monaco Editor or CodeMirror in frontend).
+
+Search inside YAML editor.
+
+Export/import YAML configs.
+
+(Optional) Visualize pipeline structure as a graph (entities → transformations → target).
