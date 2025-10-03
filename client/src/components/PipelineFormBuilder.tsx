@@ -15,6 +15,7 @@ interface PipelineFormBuilderProps {
 
 export function PipelineFormBuilder({ onSubmit, onCancel }: PipelineFormBuilderProps) {
   const [pipelineName, setPipelineName] = useState("");
+  const [activeTab, setActiveTab] = useState("globals");
   
   // Globals
   const [env, setEnv] = useState("production");
@@ -145,7 +146,7 @@ export function PipelineFormBuilder({ onSubmit, onCancel }: PipelineFormBuilderP
             />
           </div>
 
-          <Tabs defaultValue="globals" className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="globals" data-testid="tab-globals">Globals</TabsTrigger>
               <TabsTrigger value="pipeline" data-testid="tab-pipeline">Pipeline</TabsTrigger>

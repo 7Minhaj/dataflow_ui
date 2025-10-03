@@ -23,6 +23,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export const insertPipelineSchema = createInsertSchema(pipelines).omit({
   id: true,
+  createdAt: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { PipelineSidebar } from "@/components/PipelineSidebar";
 import { YamlEditor } from "@/components/YamlEditor";
@@ -71,12 +71,12 @@ export default function Home() {
   const selectedPipelineData = pipelines.find((p: any) => p.id === selectedPipeline);
 
   // Update YAML content when pipeline is selected
-  useState(() => {
+  useEffect(() => {
     if (selectedPipelineData) {
       const yamlStr = yaml.dump(selectedPipelineData.config);
       setYamlContent(yamlStr);
     }
-  });
+  }, [selectedPipelineData]);
 
   const handleSave = () => {
     if (!selectedPipelineData) return;
